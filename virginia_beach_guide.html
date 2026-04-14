@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virginia Beach – Guide des Activités</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --ocean: #1a4a6b;
+    --teal: #2a8b8b;
+    --sand: #e8dcc8;
+    --cream: #faf7f2;
+    --coral: #d4614a;
+    --gold: #c9a96e;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--gold), var(--coral));
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,139,139,0.15) 0%, transparent 70%);
+  }
+
+  .header-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  header h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .header-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+
+  .address-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 8px 18px;
+    margin-top: 24px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .address-pill::before {
+    content: '📍';
+    font-size: 14px;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    background: var(--navy);
+    padding: 0 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    overflow-x: auto;
+    gap: 4px;
+  }
+
+  .nav-tab {
+    padding: 14px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.4);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-tab:hover { color: rgba(255,255,255,0.7); }
+  .nav-tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* SECTIONS */
+  .section {
+    display: none;
+    padding: 48px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: fadeIn 0.35s ease;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(13,27,42,0.1);
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--navy);
+  }
+
+  .distance-badge {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  .badge-green { background: #e8f5e9; color: #2e7d32; }
+  .badge-amber { background: #fff8e1; color: #f57f17; }
+  .badge-red { background: #fce4ec; color: #c62828; }
+
+  /* CATEGORY LABEL */
+  .cat-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 32px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cat-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(42,139,139,0.2);
+  }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid rgba(13,27,42,0.07);
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(13,27,42,0.1);
+  }
+
+  .card-emoji {
+    font-size: 26px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    line-height: 1.3;
+    flex: 1;
+    padding-right: 10px;
+  }
+
+  .stars {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+    white-space: nowrap;
+    background: #fffbf0;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(201,169,110,0.25);
+  }
+
+  .card p {
+    font-size: 13.5px;
+    color: #5a6a7a;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: var(--cream);
+    color: var(--ocean);
+    border: 1px solid rgba(26,74,107,0.15);
+  }
+
+  .tag.highlight {
+    background: rgba(42,139,139,0.1);
+    color: var(--teal);
+    border-color: rgba(42,139,139,0.2);
+  }
+
+  .tag.tip {
+    background: rgba(212,97,74,0.08);
+    color: var(--coral);
+    border-color: rgba(212,97,74,0.2);
+  }
+
+  /* CARD WIDE (pour les big highlights) */
+  .card.wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .card.wide .card-emoji {
+    font-size: 36px;
+    margin-bottom: 0;
+    margin-top: 4px;
+  }
+
+  /* WEEKEND PLANNER */
+  .planner {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-top: 40px;
+  }
+
+  .planner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .planner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .planner-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .planner-month {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  .planner-dest {
+    font-size: 14px;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 12px;
+    color: rgba(13,27,42,0.35);
+    letter-spacing: 0.5px;
+    border-top: 1px solid rgba(13,27,42,0.08);
+    margin-top: 20px;
+  }
+
+  /* LINKS */
+  .card-links {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(13,27,42,0.06);
+    padding-top: 12px;
+  }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.18s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .link-btn.maps {
+    background: #e8f4fd;
+    color: #1565c0;
+    border: 1px solid rgba(21,101,192,0.2);
+  }
+  .link-btn.maps:hover { background: #1565c0; color: white; }
+
+  .link-btn.web {
+    background: #f0f4f0;
+    color: #2e7d32;
+    border: 1px solid rgba(46,125,50,0.2);
+  }
+  .link-btn.web:hover { background: #2e7d32; color: white; }
+
+  .link-btn.phone {
+    background: #fdf3e8;
+    color: #e65100;
+    border: 1px solid rgba(230,81,0,0.2);
+  }
+  .link-btn.phone:hover { background: #e65100; color: white; }
+
+  @media (max-width: 600px) {
+    header, .nav-tabs, .section { padding-left: 20px; padding-right: 20px; }
+    .card.wide { grid-template-columns: 1fr; }
+    .card.wide .card-emoji { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-tag">Guide personnel — Virginia Beach</span>
+  <h1>À voir &amp; à faire<br>autour de <em>Watergate Lane</em></h1>
+  <p class="header-sub">Classé par distance — plages, activités, escapades weekend</p>
+  <div class="address-pill">3125 Watergate Lane, Virginia Beach VA 23452</div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="show('z1', this)">🏖️ Moins de 40 km</button>
+  <button class="nav-tab" onclick="show('z2', this)">🗺️ Moins de 100 km</button>
+  <button class="nav-tab" onclick="show('z3', this)">✈️ Moins de 200 km</button>
+</nav>
+
+<!-- ====== ZONE 1 : < 40 km ====== -->
+<div class="section active" id="z1">
+
+  <div class="section-header">
+    <h2>À moins de 40 km</h2>
+    <span class="distance-badge badge-green">≤ 40 min en voiture</span>
+  </div>
+
+  <div class="cat-label">Plages</div>
+  <div class="cards">
+    <div class="card">
+      <span class="card-emoji">🌊</span>
+      <div class="card-top">
+        <h3>Chic's Beach</h3>
+        <span class="stars">⭐ 4.7</span>
+      </div>
+      <p>La plage des locaux sur la baie de Chesapeake. Eaux calmes, peu touristique, dauphins fréquents. Ambiance authentique.</p>
+      <div class="card-meta">
+        <span class="tag">~10 min</span>
+        <span class="tag highlight">Dauphins 🐬</span>
+        <span class="tag">Famille</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=2743717219100463560" target="_blank" class="link-btn maps">📍 Google Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🌲</span>
+      <div class="card-top">
+        <h3>First Landing Beach</h3>
+        <span class="stars">⭐ 4.7</span>
+      </div>
+      <p>Plage calme sur la baie, eau très tranquille. Cadre naturel magnifique avec cyprès et marais côtiers. Idéale le matin.</p>
+      <div class="card-meta">
+        <span class="tag">~15 min</span>
+        <span class="tag">Parking $10</span>
+        <span class="tag highlight">Calme</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=15509554563995224572" target="_blank" class="link-btn maps">📍 Google Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🏄</span>
+      <div class="card-top">
+        <h3>Virginia Beach Oceanfront</h3>
+        <span class="stars">⭐ 4.7</span>
+      </div>
+      <p>La grande plage Atlantique avec boardwalk, restaurants et animation. Piste vélo séparée. Pour les visiteurs et les grandes occasions.</p>
+      <div class="card-meta">
+        <span class="tag">~20 min</span>
+        <span class="tag">Boardwalk</span>
+        <span class="tag tip">Éviter l'été</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=11348275019431632739" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://www.visitvirginiabeach.com/explore/attractions/boardwalk/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-label">Nature & Activités nautiques</div>
+  <div class="cards">
+    <div class="card">
+      <span class="card-emoji">🦅</span>
+      <div class="card-top">
+        <h3>First Landing State Park</h3>
+        <span class="stars">⭐ 4.7</span>
+      </div>
+      <p>19 miles de sentiers à travers forêts de cyprès, marais et zones côtières. Camping, kayak, faune exceptionnelle.</p>
+      <div class="card-meta">
+        <span class="tag">~15 min</span>
+        <span class="tag highlight">Vélo possible</span>
+        <span class="tag">Rando</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=1972690523664112148" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="http://www.dcr.virginia.gov/state-parks/first-landing" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17574122300" class="link-btn phone">📞 757-412-2300</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🚣</span>
+      <div class="card-top">
+        <h3>Chesapean Outdoors</h3>
+        <span class="stars">⭐ 4.9</span>
+      </div>
+      <p>Tour kayak dauphins au coucher du soleil. La meilleure note de la région. Expérience inoubliable, dauphins quasi garantis.</p>
+      <div class="card-meta">
+        <span class="tag">~20 min</span>
+        <span class="tag highlight">Incontournable ✨</span>
+        <span class="tag">Réserver</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=9341727930745052331" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="http://www.chesapean.com/" target="_blank" class="link-btn web">🌐 Réserver en ligne</a>
+        <a href="tel:+17579610447" class="link-btn phone">📞 757-961-0447</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🏄‍♂️</span>
+      <div class="card-top">
+        <h3>Rudee Inlet Stand Up Paddle</h3>
+        <span class="stars">⭐ 4.9</span>
+      </div>
+      <p>Paddle board + yoga sur l'eau avec le légendaire guide Randy. Lamantins observés régulièrement. Ouvert dès 7h.</p>
+      <div class="card-meta">
+        <span class="tag">~20 min</span>
+        <span class="tag highlight">Lamantins 🦭</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=64536751396723290" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="http://standupvb.com/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17573433560" class="link-btn phone">📞 757-343-3560</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-label">Histoire & Culture</div>
+  <div class="cards">
+    <div class="card">
+      <span class="card-emoji">🏛️</span>
+      <div class="card-top">
+        <h3>Cape Henry Lighthouse</h3>
+        <span class="stars">⭐ 4.5</span>
+      </div>
+      <p>Premier phare des États-Unis, financé par George Washington. Vue panoramique baie + océan. Situé sur Fort Story.</p>
+      <div class="card-meta">
+        <span class="tag">~15 min</span>
+        <span class="tag highlight">Accès militaire direct 🎖️</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=7170590433167824486" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://preservationvirginia.org/historic-sites/cape-henry-lighthouse/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17574229421" class="link-btn phone">📞 757-422-9421</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🦈</span>
+      <div class="card-top">
+        <h3>Virginia Aquarium</h3>
+        <span class="stars">⭐ 4.4</span>
+      </div>
+      <p>16 380 avis. Requins, tortues, raies, méduses, tunnel sous-marin. Adjacent à l'Adventure Park avec zip-lines dans les arbres.</p>
+      <div class="card-meta">
+        <span class="tag">~20 min</span>
+        <span class="tag">Famille</span>
+        <span class="tag highlight">+ Accrobranche ⭐ 4.7</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=6528767400833497304" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="http://www.virginiaaquarium.com/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17573853474" class="link-btn phone">📞 757-385-3474</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-label">Restaurants de poisson — Chic's Beach</div>
+  <div class="cards">
+    <div class="card">
+      <span class="card-emoji">🦪</span>
+      <div class="card-top">
+        <h3>Chick's Oyster Bar</h3>
+        <span class="stars">⭐ 4.4</span>
+      </div>
+      <p>L'institution du coin. Terrasse sur l'eau, string lights. Flounder, shrimp tacos, huîtres. Ouvert jusqu'à 1h30 le week-end.</p>
+      <div class="card-meta">
+        <span class="tag highlight">Incontournable</span>
+        <span class="tag">7j/7</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=9785205160321753448" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="http://www.chicksoysterbar.com/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17574815757" class="link-btn phone">📞 757-481-5757</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🐟</span>
+      <div class="card-top">
+        <h3>Buoy 44 Seafood Grill</h3>
+        <span class="stars">⭐ 4.3</span>
+      </div>
+      <p>Directement sur la plage de Chic's Beach. Vue baie, terrasse, couchers de soleil exceptionnels. Ambiance locale.</p>
+      <div class="card-meta">
+        <span class="tag">Mer–Dim</span>
+        <span class="tag highlight">Sur la plage</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=10075803360858083011" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="http://buoy44vb.com/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17574644400" class="link-btn phone">📞 757-464-4400</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🦀</span>
+      <div class="card-top">
+        <h3>Bubba's Seafood</h3>
+        <span class="stars">⭐ 4.3</span>
+      </div>
+      <p>L'institution des crabes et huîtres locales. Prix raisonnables, vue lac. Ultra frais, ambiance décontractée.</p>
+      <div class="card-meta">
+        <span class="tag">7j/7</span>
+        <span class="tag">Prix doux 💰</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=14788794489977503338" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://bubbasseafoodrestaurant.com/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17574813513" class="link-btn phone">📞 757-481-3513</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-label">Boutique vélo recommandée</div>
+  <div class="cards">
+    <div class="card">
+      <span class="card-emoji">🚴</span>
+      <div class="card-top">
+        <h3>Conte's Bike Shop</h3>
+        <span class="stars">⭐ 4.8</span>
+      </div>
+      <p>La référence locale multi-marques (Trek, Specialized...). 815 avis. À 10 min de chez vous sur Laskin Rd. Fitting sérieux, excellent SAV.</p>
+      <div class="card-meta">
+        <span class="tag">~10 min</span>
+        <span class="tag">Lun–Sam 10h–19h</span>
+        <span class="tag highlight">Multi-marques</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=12091945417805825926" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://contebikes.com/about/virginia-beach-va-pg241.htm" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17574911900" class="link-btn phone">📞 757-491-1900</a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🚲</span>
+      <div class="card-top">
+        <h3>Trek Bicycle Virginia Beach</h3>
+        <span class="stars">⭐ 4.9</span>
+      </div>
+      <p>Dealer officiel Trek. Juste à côté de Conte's sur Laskin Rd. Excellent SAV, garantie Trek. À visiter en même temps que Conte's.</p>
+      <div class="card-meta">
+        <span class="tag">~10 min</span>
+        <span class="tag">Lun–Ven 11h–19h</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=8965678678696022445" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://www.trekbikes.com/us/en_US/retail/virginia_beach/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17574916151" class="link-btn phone">📞 757-491-6151</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-label">Itinéraires vélo depuis chez vous</div>
+  <div class="cards">
+    <div class="card">
+      <span class="card-emoji">🚴</span>
+      <div class="card-top"><h3>First Landing State Park</h3></div>
+      <p>Via Shore Drive. Routes côtières magnifiques, peu de circulation. Parfait pour se mettre en jambes.</p>
+      <div class="card-meta"><span class="tag highlight">~40 km A/R</span><span class="tag">Plat</span></div>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🌅</span>
+      <div class="card-top"><h3>Oceanfront Boardwalk</h3></div>
+      <p>Vers l'est jusqu'à Atlantic Avenue. Longe la côte, très agréable tôt le matin avant la foule.</p>
+      <div class="card-meta"><span class="tag highlight">~50 km A/R</span><span class="tag">Piste dédiée</span></div>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🦆</span>
+      <div class="card-top"><h3>Back Bay Wildlife Refuge</h3></div>
+      <p>Vers le sud, routes rurales tranquilles. Faune exceptionnelle — oiseaux migrateurs, cerfs, renards.</p>
+      <div class="card-meta"><span class="tag highlight">~65 km A/R</span><span class="tag">Nature</span></div>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🍓</span>
+      <div class="card-top"><h3>Pungo Loop</h3></div>
+      <p>La grande sortie du weekend. Routes rurales de Pungo, vignes, champs de fraises, quasi sans voitures. Ravitaillement possible.</p>
+      <div class="card-meta"><span class="tag highlight">~80 km boucle</span><span class="tag tip">Partir avant 7h30 l'été ☀️</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ====== ZONE 2 : < 100 km ====== -->
+<div class="section" id="z2">
+
+  <div class="section-header">
+    <h2>À moins de 100 km</h2>
+    <span class="distance-badge badge-amber">1h à 1h30 en voiture</span>
+  </div>
+
+  <div class="cat-label">Histoire américaine — Triangle historique</div>
+  <div class="cards">
+    <div class="card wide">
+      <span class="card-emoji">🏛️</span>
+      <div>
+        <div class="card-top">
+          <h3>Colonial Williamsburg</h3>
+          <span class="stars">⭐ 4.6</span>
+        </div>
+        <p>Ville coloniale du XVIIIe siècle entièrement reconstituée avec acteurs en costume. Tavernes, artisans, musées. Comptez une journée complète minimum — vous ne verrez pas tout.</p>
+        <div class="card-meta">
+          <span class="tag">~1h15</span>
+          <span class="tag highlight">Incontournable ✨</span>
+          <span class="tag">Journée entière</span>
+        </div>
+        <div class="card-links">
+          <a href="https://maps.google.com/?cid=8333556736940129793" target="_blank" class="link-btn maps">📍 Google Maps</a>
+          <a href="https://www.colonialwilliamsburg.org/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+          <a href="tel:+18889657254" class="link-btn phone">📞 888-965-7254</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">⚓</span>
+      <div class="card-top">
+        <h3>Jamestown Settlement</h3>
+        <span class="stars">⭐ 4.7</span>
+      </div>
+      <p>Premier établissement anglais en Amérique (1607). Navires grandeur nature, fort reconstitué, village Powhatan. Exceptionnel pour comprendre l'histoire du pays.</p>
+      <div class="card-meta">
+        <span class="tag">~1h20</span>
+        <span class="tag highlight">9h–17h tous les jours</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=6350669737087824478" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://www.jyfmuseums.org/visit/jamestown-settlement" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17572534838" class="link-btn phone">📞 757-253-4838</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🎢</span>
+      <div class="card-top">
+        <h3>Busch Gardens Williamsburg</h3>
+        <span class="stars">⭐ 4.4</span>
+      </div>
+      <p>42 000 avis. Parc d'attractions thématisé par pays européens (France, Italie, Allemagne). Roller-coasters de qualité. Magique à Noël.</p>
+      <div class="card-meta">
+        <span class="tag">~1h15</span>
+        <span class="tag">Famille</span>
+        <span class="tag tip">Éviter l'été (foule)</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=13601830285723831426" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://buschgardens.com/williamsburg/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17572294386" class="link-btn phone">📞 757-229-4386</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-label">Outer Banks — Caroline du Nord</div>
+  <div class="cards">
+    <div class="card">
+      <span class="card-emoji">✈️</span>
+      <div class="card-top">
+        <h3>Wright Brothers National Memorial</h3>
+        <span class="stars">⭐ 4.8</span>
+      </div>
+      <p>Le lieu exact du premier vol motorisé de l'histoire (1903). Musée, monuments, répliques. Entrée ~$10. Incontournable pour tout passionné d'aéronautique.</p>
+      <div class="card-meta">
+        <span class="tag">~1h30 (Kill Devil Hills, NC)</span>
+        <span class="tag highlight">9 971 avis</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=18116132034378496811" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://www.nps.gov/wrbr/index.htm" target="_blank" class="link-btn web">🌐 NPS.gov</a>
+        <a href="tel:+12524732111" class="link-btn phone">📞 252-473-2111</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🐴</span>
+      <div class="card-top">
+        <h3>Corolla Wild Horses</h3>
+        <span class="stars">⭐ 4.6</span>
+      </div>
+      <p>Chevaux sauvages en liberté sur la plage, descendants des mustangs espagnols du XVIe siècle. Tour guidé en 4x4 sur le sable. Unique au monde.</p>
+      <div class="card-meta">
+        <span class="tag">~1h (Corolla, NC)</span>
+        <span class="tag highlight">Unique 🌟</span>
+        <span class="tag">Mar–Sam</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=10482420629858843915" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="http://seecorollawildhorses.com/" target="_blank" class="link-btn web">🌐 Réserver</a>
+        <a href="tel:+12522070511" class="link-btn phone">📞 252-207-0511</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-label">Norfolk — À 20 min</div>
+  <div class="cards">
+    <div class="card">
+      <span class="card-emoji">🌸</span>
+      <div class="card-top">
+        <h3>Norfolk Botanical Garden</h3>
+        <span class="stars">⭐ 4.8</span>
+      </div>
+      <p>155 acres de jardins magnifiques. Ouvert jusqu'à 19h. Exceptionnel en été pour les roses. En décembre, le Garden of Lights est spectaculaire.</p>
+      <div class="card-meta">
+        <span class="tag">~20 min</span>
+        <span class="tag highlight">Garden of Lights 🎄 en hiver</span>
+        <span class="tag">8 733 avis</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=8087862209354249196" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="http://www.norfolkbotanicalgarden.org/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+17574415830" class="link-btn phone">📞 757-441-5830</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="planner">
+    <h3>🗓️ Planning weekend conseillé</h3>
+    <div class="planner-grid">
+      <div class="planner-item">
+        <div class="planner-month">Juillet — Arrivée</div>
+        <div class="planner-dest">Chesapean Outdoors — kayak dauphins</div>
+      </div>
+      <div class="planner-item">
+        <div class="planner-month">Août</div>
+        <div class="planner-dest">Outer Banks : Corolla + Wright Brothers</div>
+      </div>
+      <div class="planner-item">
+        <div class="planner-month">Septembre</div>
+        <div class="planner-dest">Colonial Williamsburg + Jamestown</div>
+      </div>
+      <div class="planner-item">
+        <div class="planner-month">Décembre</div>
+        <div class="planner-dest">Norfolk Botanical Garden of Lights 🎄</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ====== ZONE 3 : < 200 km ====== -->
+<div class="section" id="z3">
+
+  <div class="section-header">
+    <h2>À moins de 200 km</h2>
+    <span class="distance-badge badge-red">2h à 3h30 en voiture</span>
+  </div>
+
+  <div class="cat-label">Escapades nature</div>
+  <div class="cards">
+    <div class="card wide">
+      <span class="card-emoji">🍂</span>
+      <div>
+        <div class="card-top">
+          <h3>Shenandoah National Park</h3>
+          <span class="stars">⭐ 4.8</span>
+        </div>
+        <p>La Skyline Drive — 170 km de route panoramique sur la crête des Appalaches. Randonnées, cascades, cerfs, ours. <strong>L'automne en octobre est absolument spectaculaire</strong> — les couleurs des forêts sont à couper le souffle. Prévoir 2 jours pour en profiter pleinement.</p>
+        <div class="card-meta">
+          <span class="tag">~3h</span>
+          <span class="tag highlight">Octobre = couleurs d'automne 🍁</span>
+          <span class="tag">18 549 avis</span>
+          <span class="tag tip">Weekend avec nuit sur place</span>
+        </div>
+        <div class="card-links">
+          <a href="https://maps.google.com/?cid=16579854025295169585" target="_blank" class="link-btn maps">📍 Google Maps</a>
+          <a href="https://www.nps.gov/shen/index.htm" target="_blank" class="link-btn web">🌐 NPS.gov</a>
+          <a href="tel:+15409993500" class="link-btn phone">📞 540-999-3500</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🌊</span>
+      <div class="card-top">
+        <h3>Cape Hatteras Lighthouse</h3>
+        <span class="stars">⭐ 4.8</span>
+      </div>
+      <p>Le plus grand phare des États-Unis. Plages sauvages et venteuses des Outer Banks, dunes géantes, nature brute. À combiner avec Corolla pour un weekend Outer Banks complet.</p>
+      <div class="card-meta">
+        <span class="tag">~2h30 (Buxton, NC)</span>
+        <span class="tag highlight">6 214 avis</span>
+        <span class="tag">Surf & kitesurf</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=10604494748485816699" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://www.nps.gov/caha/planyourvisit/chls.htm" target="_blank" class="link-btn web">🌐 NPS.gov</a>
+        <a href="tel:+12524732111" class="link-btn phone">📞 252-473-2111</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-label">Villes & Culture</div>
+  <div class="cards">
+    <div class="card wide">
+      <span class="card-emoji">🏛️</span>
+      <div>
+        <div class="card-top">
+          <h3>Washington D.C. — National Mall</h3>
+          <span class="stars">⭐ 4.8</span>
+        </div>
+        <p>Lincoln Memorial, Capitole, Washington Monument. Tous les musées Smithsonian sont gratuits (Air & Space, Natural History, American History...). 139 000 avis. Indispensable. Comptez 2 jours minimum pour faire le tour des monuments et au moins 2-3 musées.</p>
+        <div class="card-meta">
+          <span class="tag">~3h30</span>
+          <span class="tag highlight">Musées gratuits 🆓</span>
+          <span class="tag tip">Weekend avec nuit sur place</span>
+          <span class="tag">Ouvert 24h/24</span>
+        </div>
+        <div class="card-links">
+          <a href="https://maps.google.com/?cid=4181780599637681985" target="_blank" class="link-btn maps">📍 Google Maps</a>
+          <a href="https://www.nps.gov/nama/index.htm" target="_blank" class="link-btn web">🌐 NPS.gov</a>
+          <a href="https://www.si.edu/" target="_blank" class="link-btn web">🏛️ Smithsonian</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">🎨</span>
+      <div class="card-top">
+        <h3>Richmond — Virginia Museum of Fine Arts</h3>
+        <span class="stars">⭐ 4.8</span>
+      </div>
+      <p>Entrée gratuite ! L'un des meilleurs musées d'art des États-Unis. Richmond est aussi une ville très vivante — excellente gastronomie, histoire de la guerre de Sécession, quartiers branchés.</p>
+      <div class="card-meta">
+        <span class="tag">~1h45</span>
+        <span class="tag highlight">Entrée gratuite 🆓</span>
+        <span class="tag">10 157 avis</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=4695707663755383770" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://vmfa.museum/" target="_blank" class="link-btn web">🌐 Site officiel</a>
+        <a href="tel:+18043401400" class="link-btn phone">📞 804-340-1400</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-emoji">⛵</span>
+      <div class="card-top">
+        <h3>Annapolis, Maryland</h3>
+        <span class="stars">⭐ 4.8</span>
+      </div>
+      <p>Capitale du Maryland, US Naval Academy, vieille ville coloniale charmante au bord de la Chesapeake Bay. Excellents restaurants de fruits de mer, marina animée.</p>
+      <div class="card-meta">
+        <span class="tag">~2h30</span>
+        <span class="tag">US Naval Academy</span>
+        <span class="tag highlight">Fruits de mer 🦀</span>
+      </div>
+      <div class="card-links">
+        <a href="https://maps.google.com/?cid=6594973643578505158" target="_blank" class="link-btn maps">📍 Google Maps</a>
+        <a href="https://www.visitannapolis.org/" target="_blank" class="link-btn web">🌐 Visit Annapolis</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="planner">
+    <h3>🗓️ Planning année complète</h3>
+    <div class="planner-grid">
+      <div class="planner-item">
+        <div class="planner-month">Juillet — Arrivée</div>
+        <div class="planner-dest">Virginia Beach — découverte du quartier</div>
+      </div>
+      <div class="planner-item">
+        <div class="planner-month">Août</div>
+        <div class="planner-dest">Outer Banks complet (Corolla + Hatteras)</div>
+      </div>
+      <div class="planner-item">
+        <div class="planner-month">Septembre</div>
+        <div class="planner-dest">Washington D.C. — 2 jours</div>
+      </div>
+      <div class="planner-item">
+        <div class="planner-month">Octobre 🍁</div>
+        <div class="planner-dest">Shenandoah — couleurs d'automne</div>
+      </div>
+      <div class="planner-item">
+        <div class="planner-month">Novembre</div>
+        <div class="planner-dest">Richmond — musée + restos</div>
+      </div>
+      <div class="planner-item">
+        <div class="planner-month">Décembre</div>
+        <div class="planner-dest">Annapolis + Garden of Lights Norfolk</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Guide préparé pour l'installation à Virginia Beach — Juillet 2025 &nbsp;·&nbsp; 3125 Watergate Lane, VA 23452
+</footer>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
